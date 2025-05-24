@@ -65,12 +65,7 @@ async function run() {
       res.send(result);
     });
 
-
-
-
-
-
-     app.delete("/groups/:id", async (req, res) => {
+    app.delete("/groups/:id", async (req, res) => {
       const { id } = req.params;
 
       if (!ObjectId.isValid(id)) {
@@ -94,6 +89,18 @@ async function run() {
 
 
 
+    app.patch("/groups/:id", async (req, res) => {
+      const id = req.params.id;
+      const updateData = req.body;
+
+      const result = await groups.updateOne(
+        { _id: new ObjectId(id) },
+        { $set: updateData },
+        { upsert: true } 
+      );
+
+      res.send(result);
+    });
 
     await client.db("admin").command({ ping: 1 });
     console.log(
