@@ -135,6 +135,7 @@ app.patch("/groups/addmember/:id", async (req, res) => {
 }
 run().catch(console.dir);
 
-app.listen(port, function () {
-  console.log(` web server listening on port ${port}`);
+app.listen(port, () => {
+  console.log(`Server is running on port ${port}`);
 });
+
